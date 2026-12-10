@@ -39,6 +39,7 @@ Yhden tiedoston HTML-sovellus (`treenit.html`) salitreenien kirjaamiseen puhelim
 - **Kehonpaino:** kysytään vain päivän 1 tallennuksessa. Päivät 2 ja 3 käyttävät viimeisintä päivän 1 painoa (`bwCopied: true`). Valmentajalle näytetään vain punnitut painot.
 - **Perustiedot valmentajalle:** mies, syntynyt 1985 (`PROFILE.bornYear`). Ikä lasketaan vuodesta, ja valmentajalle se kerrotaan likimääräisenä ("ikä noin …"). Tarkkaa syntymäaikaa ei tallenneta koodiin eikä repoon, koska repo on julkinen. Voimatasot verrataan miesten standardeihin ja ikä huomioiden.
 - **Vienti:** Kehitys-näkymässä CUT-painikkeen vasemmalla puolella on pelkkä ikonipainike (alas osoittava nuoli). Se tallentaa koko treenihistorian tiedostoon `treenit-VVVV-KK-PP.csv` `downloads`-capabilityn kautta. Tiedostossa on yksi rivi per sarja, vanhin treeni ensin. Sarakkeet: Päivämäärä, Päivä, Päivän nimi, Jakso, Kehonpaino kg, Liike, Sarja, Toistot / metrit, Yksikkö, Paino kg, Tehty, Arvio ja Kommentti. Muoto on Suomen Excelille: puolipiste, desimaalipilkku ja BOM. Painike piilotetaan päivänäkymässä ja silloin, kun näkymä ei voi tallentaa tiedostoja. Se on harmaana, kun historiaa ei ole.
+- **Tuonti:** vientipainikkeen vasemmalla puolella on ikonipainike, jossa on ylös osoittava nuoli. Se lukee vientimuotoisen CSV:n takaisin treenihistoriaan. Treeni tunnistetaan päivämäärästä ja päivästä, liike nimestä ja sarjanumerosta (1 aloittaa uuden). Liikkeen id haetaan ohjelmapohjasta nimen perusteella. Treenejä, joilla on sama päivämäärä ja päivä kuin historiassa jo olevalla, ei tuoda. Erotin voi olla puolipiste tai pilkku. Vyötietoa ei viedä, joten se tuodaan tyhjänä (`belt: null`), ja päivien 2 ja 3 paino merkitään kopioiduksi. Painike näkyy vain Kehitys-näkymässä eikä tarvitse omaa capabilitya. Tavallinen tiedostovalitsin riittää.
 - **Valmentaja:** Kehitys-näkymässä `window.claude.use('sample')`. Toiminnot: Kommentoi viimeisin treeni, Arvioi kehitys, Voimatasot ja vapaa kysymys. Järjestelmäohje on `COACH_SYS`.
 
 ## Ulkoasu
@@ -67,3 +68,6 @@ node tests/<nimi>.test.js polku.html # tai muu tiedosto
 | `pohjat-kommentit` | uusimmat kommentit pohjiin |
 | `avauspaiva` | avautuminen seuraavaan treenipäivään |
 | `vienti` | vientipainikkeen paikka ja näkyvyys sekä CSV-tiedoston sisältö |
+| `tuonti` | tuontipainikkeen näkyvyys, CSV:n luku historiaan, tuplien ohitus, virheellinen tiedosto |
+
+Tällä Windows-koneella ei ole Nodea eikä Pythonia. Selainpaneelissa `file://` avautuu `data:`-osoitteena, jossa localStorage ei toimi. Testaa siksi paikallisen palvelimen kautta (PowerShellin HttpListener, `http://localhost:8765/treenit.html`).
