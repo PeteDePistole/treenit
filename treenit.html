@@ -472,13 +472,9 @@ const todayISO = () => { const t = new Date(); t.setMinutes(t.getMinutes() - t.g
 const parseW = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n >= 0 ? Math.round(n*100)/100 : null; };
 
 /* Basic info about the lifter, used by the coach */
-const PROFILE = { sex:'mies', label:'Mies', born:'1985-06-09' };
-function ageNow(iso){
-  const [y,m,d] = iso.split('-').map(Number); const t = new Date();
-  let a = t.getFullYear() - y;
-  if(t.getMonth()+1 < m || (t.getMonth()+1 === m && t.getDate() < d)) a--;
-  return a;
-}
+const PROFILE = { sex:'mies', label:'Mies', bornYear:1985 };
+// Only the birth year is stored, so the age is approximate (exact after the birthday).
+function ageNow(year){ return new Date().getFullYear() - year; }
 // Bodyweight is asked only when saving day 1; days 2 and 3 reuse the latest day-1 weight (or the latest weight on record).
 function bwRef(){
   const all = history.filter(h => typeof h.bw === 'number' && h.bw > 0);
@@ -798,7 +794,7 @@ function coachHTML(){
     : coach.text ? `<div class="coach-out" id="coachOut" aria-live="polite">${esc(coach.text)}</div>` : '';
   return `<section class="coach" aria-label="Valmentaja">
     <div class="coach-h"><span class="coach-ic" aria-hidden="true">✦</span>
-      <div><b>Valmentaja</b><small>${coach.avail ? `${PROFILE.label}, ${ageNow(PROFILE.born)} v · kommentit, voimatasot ja kannustus` : 'Yhdistetään…'}</small></div></div>
+      <div><b>Valmentaja</b><small>${coach.avail ? `${PROFILE.label}, ${ageNow(PROFILE.bornYear)} v · kommentit, voimatasot ja kannustus` : 'Yhdistetään…'}</small></div></div>
     <div class="coach-btns">
       <button type="button" data-coach="last" ${dis}>Kommentoi viimeisin treeni</button>
       <button type="button" data-coach="trend" ${dis}>Arvioi kehitys</button>
@@ -815,7 +811,7 @@ function coachHTML(){
 }
 function coachData(){
   const ph = PHASES.find(x => x.k === state.phase) || PHASES[0];
-  const lines = [`Treenaaja: ${PROFILE.sex}, ikä ${ageNow(PROFILE.born)} v (syntynyt ${longDate(PROFILE.born)})`,
+  const lines = [`Treenaaja: ${PROFILE.sex}, ikä noin ${ageNow(PROFILE.bornYear)} v (syntynyt ${PROFILE.bornYear})`,
     `Jakso: ${ph.b} (${ph.t})`, `Tallennettuja treenejä: ${history.length}`];
   const bwAll = history.filter(h => typeof h.bw === 'number' && h.bw > 0);
   const bws = bwAll.filter(h => !h.bwCopied).slice(-8);

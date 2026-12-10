@@ -32,7 +32,7 @@ day3 {"field":false,"info":"Kehonpaino 84,5 kg päivän 1 tallennuksesta (10.12.
 history [{"day":0,"bw":84.5,"bwCopied":false},{"day":1,"bw":84.5,"bwCopied":true},{"day":2,"bw":84.5,"bwCopied":true}]
 coach subtitle: Mies, 41 v · kommentit, voimatasot ja kannustus
 - Kommentoi aina sopivissa kohdin myös voimatasoja: absoluuttinen voima (e1RM kg) ja suhteellinen voima (e1RM / kehonpaino). Sijoita tasot karkeasti yleisiin voimastandardeihin (esim. aloittelija / keskitaso / edistynyt / erittäin edistynyt, kuten tunnetut kehonpainokertoimet kyykylle, maastavedolle, penkille ja pystypunnerrukselle) ja kerro mitä seuraava taso vaatisi. Treenaajan sukupuoli ja ikä kerrotaan datassa: vertaa miesten standardeihin ja huomioi ikä tarvittaessa (esim. masters-ikäluokka). Liikkeen suoritustapaa ei tiedetä, joten mainitse se tarvittaessa lyhyesti. CUT-jaksolla painon laskiessa sama e1RM tarkoittaa nousevaa suhteellista voimaa – nosta se esiin.
-Treenaaja: mies, ikä 41 v (syntynyt 9.6.1985)
+Treenaaja: mies, ikä noin 41 v (syntynyt 1985)
 Kehonpaino (punnitaan päivän 1 yhteydessä, päivät 2 ja 3 käyttävät samaa painoa): 2026-12-10 84,5 kg
 Voimatasot (e1RM kg, suhde viimeisimpään kehonpainoon 84,5 kg):
 Tehtävä: Arvioi voimatasot: absoluuttinen ja kehonpainoon suhteutettu voima päänostoissa, taso yleisiin voimastandardeihin verrattuna, liikkeiden väliset epätasapainot (esim. kyykky vs. maastaveto, penkki vs. pystypunnerrus) ja mitä seuraava taso vaatisi. Tässä vastauksessa saa olla enintään noin 180 sanaa.
