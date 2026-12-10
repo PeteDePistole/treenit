@@ -1,0 +1,69 @@
+# Treenit – Peterin salitreenisovellus
+
+Yhden tiedoston HTML-sovellus (`treenit.html`) salitreenien kirjaamiseen puhelimella. Sovellus on julkaistu Clauden artifactina, ja tämä kansio on sen lähdekoodi ja projektiohje.
+
+- **Artifact:** https://claude.ai/code/artifact/2a58f9f6-454a-41ed-842c-33f9333e69cd (lyhyt linkki https://claude.ai/artifact/6EJDwTpxPGd7qpeaVA11zL)
+- **Julkaisuasetukset:** ikoni `dumbbell`, capabilities `db`, `sample`, `user`, `downloads`, contract 0.2.99. Näitä ei muuteta, ellei Peter pyydä. Jos capabilities annetaan julkaisussa, ne luetellaan aina kaikki, muuten puuttuvat poistuvat.
+- **GitHub-repo:** https://github.com/PeteDePistole/treenit (julkinen, haara `main`). Commitit tekijänä `PeteDePistole <PeteDePistole@users.noreply.github.com>`.
+- **Kieli:** käyttöliittymä ja vastaukset suomeksi.
+
+## Muutosten työtapa
+
+1. Lue artifactin nykyinen versio (Artifact `read`, url yllä) ja vertaa sitä `treenit.html`:ään. Jos ne eroavat, aloita live-versiosta ja päivitä tiedosto.
+2. Tee muutos `treenit.html`:ään.
+3. Aja testit (alla) ja tarvittaessa uusi testi muutokselle `tests/`-kansioon.
+4. Julkaise **samaan** artifactiin (Artifact `publish` + `url`). Älä luo uutta artifactia, ettei linkki ja tallennettu treenihistoria katoa.
+5. Kirjaa uusi toimintasääntö tähän tiedostoon.
+6. Commitoi muutokset ja pushaa GitHub-repoon (`git push origin main`).
+
+## Tallennus
+
+- **Ohjelmapohja** (päivät, liikkeet, sarjat, arviot, kommentit, jakso, avoin näkymä): selaimen localStorage, avain `sali-syksy26-v1`. Liikkeillä on pysyvät id:t (`d0e0` …).
+- **Treenihistoria:** Clauden tietokanta (`db`), dokumentti `data/users/{uid}/profile`, kokoelma `workouts`, järjestys `ts`. Jos tietokantaa ei saada, varana on localStorage `sali-syksy26-hist`, ja sen treenit siirretään tilille, kun tietokanta toimii.
+- **Tallennetun treenin kentät:** `ts`, `date` (ISO), `day` (0–2), `dayName`, `phase`, `bw`, `bwCopied`, `savedAt`, `ex[{ id, n, ru, belt, st, c, sets[{ r, w, d }] }]`.
+
+## Toimintasäännöt (Peterin päättämät)
+
+- **Rakenne:** kolme treenipäivää ja Kehitys-näkymä. Päivien nimet ja liikkeet ovat muokattavissa sovelluksessa.
+- **Avautuminen:** sovellus avautuu aina viimeksi tallennettua treeniä seuraavaan päivään (1 → 2, 2 → 3, 3 → 1) päivänäkymään. Viimeisin treeni ratkaistaan treenin päivämäärästä (`ts`). Päivää vaihdetaan vain käynnistyksessä: ei enää sen jälkeen, kun historia on latautunut tai Peter on koskenut sivuun.
+- **Pohjat seuraavaan kertaan:** kunkin päivän viimeisimmän tallennuksen toistot, painot, sarjamäärä, arvio ja kommentti siirtyvät päivän pohjaksi, myös toisella laitteella. Siirto tehdään kerran per uusi tallennus (merkit `src`, `srcSt`, `srcC`), joten käsin seuraavaa kertaa varten tehdyt muutokset säilyvät. Kesken olevaan treeniin (ruksattuja sarjoja) ei kosketa. Tyhjennetty kommentti pysyy tyhjänä.
+- **Arviot:** Lisää painoa / OK / Älä nosta painoja / Ei arviota.
+- **Jakso:** CUT (älä nosta painoja) / MAINTENANCE / BULK. Ohjaa valmentajan neuvoja.
+- **Lepoajastin:**
+  - Käynnistyy sarjan ruksauksesta, paitsi päivän viimeisestä ruksista. Silloin ajastin pysähtyy, eikä uutta käynnistetä.
+  - Numerot 33 px.
+  - Piippaukset 1:30 (yksi), 2:00 (kaksi) ja 2:30 (kolme). Ne ajastetaan Web Audion kelloon heti käynnistyksessä ja ajastetaan uudelleen seinäkellon mukaan, kun sivu palaa näkyviin tai ääni herää. Yli 5 s myöhässä olevat jätetään soittamatta, eikä mikään piippaus soi kahdesti.
+  - Näyttö pidetään hereillä (Wake Lock) 2:35 asti. Ajastin välähtää jokaisen piippauksen kohdalla.
+  - Rajoitus: lukitussa iPhonessa ja joissakin sovellusten sisäisissä selaimissa ääni pysähtyy.
+- **Tallennus:** kun päivän kaikki sarjat on ruksattu, sovellus kysyy automaattisesti "Kaikki sarjat tehty! Tallennetaanko treeni?" (päivämäärävalitsin ei aukea itsestään). Tallennus tyhjentää vain ruksit.
+- **Kehonpaino:** kysytään vain päivän 1 tallennuksessa. Päivät 2 ja 3 käyttävät viimeisintä päivän 1 painoa (`bwCopied: true`). Valmentajalle näytetään vain punnitut painot.
+- **Perustiedot valmentajalle:** mies, syntynyt 9.6.1985 (`PROFILE`-vakio, ikä lasketaan). Voimatasot verrataan miesten standardeihin ja ikä huomioiden.
+- **Vienti:** Kehitys-näkymässä CUT-painikkeen vasemmalla puolella on pelkkä ikonipainike (alas osoittava nuoli). Se tallentaa koko treenihistorian tiedostoon `treenit-VVVV-KK-PP.csv` `downloads`-capabilityn kautta. Tiedostossa on yksi rivi per sarja, vanhin treeni ensin. Sarakkeet: Päivämäärä, Päivä, Päivän nimi, Jakso, Kehonpaino kg, Liike, Sarja, Toistot / metrit, Yksikkö, Paino kg, Tehty, Arvio ja Kommentti. Muoto on Suomen Excelille: puolipiste, desimaalipilkku ja BOM. Painike piilotetaan päivänäkymässä ja silloin, kun näkymä ei voi tallentaa tiedostoja. Se on harmaana, kun historiaa ei ole.
+- **Valmentaja:** Kehitys-näkymässä `window.claude.use('sample')`. Toiminnot: Kommentoi viimeisin treeni, Arvioi kehitys, Voimatasot ja vapaa kysymys. Järjestelmäohje on `COACH_SYS`.
+
+## Ulkoasu
+
+- Tumma teema: hiili `#17191d`, turkoosi `#3fd9c6`, violetti `#a487ff`. Fontit Unbounded, Manrope ja JetBrains Mono.
+- Kapealla näytöllä yksi sarake, vähintään 680 px leveällä kaksi saraketta.
+- Logo `assets/ikoni.svg`: vinossa oleva käsipaino turkoosi–violetilla liukuvärillä. Sama kuva on sivulla otsikon vieressä ja faviconina.
+
+## Testit
+
+Playwright-skriptit (Node + Chromium), jotka tulostavat sovelluksen tilan eri tilanteissa. Vertaa tulosta tiedostoon `tests/viimeisin-ajo.txt`.
+
+```
+node tests/<nimi>.test.js            # käyttää ../treenit.html
+node tests/<nimi>.test.js polku.html # tai muu tiedosto
+```
+
+| Testi | Mitä tarkistaa |
+|---|---|
+| `ajastin-piippaus` | piippausten ajastus, uudelleenajastus, ohitus, Lopeta, näytön hereilläpito |
+| `viimeinen-ruksi` | viimeinen ruksi ei käynnistä ajastinta |
+| `tallennuskysely` | automaattinen tallennuskysymys |
+| `kehonpaino-ja-perustiedot` | kehonpaino vain päivälle 1, perustiedot valmentajalle |
+| `pohjat-toistot-painot` | toistot ja painot pohjiin (myös tililtä ladattuna) |
+| `pohjat-arviot` | arviot pohjiin |
+| `pohjat-kommentit` | uusimmat kommentit pohjiin |
+| `avauspaiva` | avautuminen seuraavaan treenipäivään |
+| `vienti` | vientipainikkeen paikka ja näkyvyys sekä CSV-tiedoston sisältö |
