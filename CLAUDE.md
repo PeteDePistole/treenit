@@ -5,6 +5,7 @@ Yhden tiedoston HTML-sovellus (`treenit.html`) salitreenien kirjaamiseen puhelim
 - **Artifact:** https://claude.ai/code/artifact/2a58f9f6-454a-41ed-842c-33f9333e69cd (lyhyt linkki https://claude.ai/artifact/6EJDwTpxPGd7qpeaVA11zL)
 - **Julkaisuasetukset:** ikoni `dumbbell`, capabilities `db`, `sample`, `user`, `downloads`, contract 0.2.99. Näitä ei muuteta, ellei Peter pyydä. Jos capabilities annetaan julkaisussa, ne luetellaan aina kaikki, muuten puuttuvat poistuvat.
 - **GitHub-repo:** https://github.com/PeteDePistole/treenit (julkinen, haara `main`). Commitit tekijänä `PeteDePistole <PeteDePistole@users.noreply.github.com>`.
+- **GitHub Pages:** https://petedepistole.github.io/treenit/ ohjaa `index.html`:n kautta tiedostoon `treenit.html`. Pagesissa ei ole `window.claude`a, joten historia tallentuu vain selaimen localStorageen, eivätkä valmentaja ja vienti ole käytössä. Varsinainen käyttöosoite on artifact.
 - **Kieli:** käyttöliittymä ja vastaukset suomeksi.
 
 ## Muutosten työtapa
