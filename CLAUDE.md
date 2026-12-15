@@ -48,7 +48,7 @@ Yhden tiedoston HTML-sovellus (`treenit.html`) salitreenien kirjaamiseen puhelim
 - Tumma teema: hiili `#17191d`, turkoosi `#3fd9c6`, violetti `#a487ff`. Fontit Unbounded, Manrope ja JetBrains Mono.
 - Kapealla näytöllä yksi sarake, vähintään 680 px leveällä kaksi saraketta.
 - **Logo:** ruskea karhu ilman taustaa (`assets/logo.png`, 512 px). Otsikon vieressä on 96 px:n PNG upotettuna data-URI:na, leveys `clamp(36px,5.4vw,46px)`, ja sillä on varjo.
-- **Sovellusikoni:** karhu turkoosi–violetilla raidallisella taustalla, pyöristetty neliö, jossa kulmat ovat läpinäkyvät (`assets/ikoni.png`, 512 px). Favicon on 64 px:n PNG data-URI:na, ja `apple-touch-icon` on `assets/ikoni-180.png`. Jälkimmäinen toimii vain GitHub Pagesissa, koska artifactissa suhteellinen polku ei löydy.
+- **Sovellusikoni:** karhu turkoosi–violetilla raidallisella taustalla, pyöristetty neliö, jossa kulmat ovat läpinäkyvät (`assets/ikoni.png`, 512 px). Favicon on 64 px:n PNG data-URI:na. Puhelimen kotinäytön ikonit: `apple-touch-icon` on `assets/ikoni-180.png` (iPhone), ja `manifest.webmanifest` käyttää tiedostoja `assets/ikoni-192.png` ja `assets/ikoni.png` (Android). Samat linkit ovat myös `index.html`:ssä. Nämä toimivat vain GitHub Pagesissa. Artifactin kotinäyttöikonin määrää claude.ai, eikä sitä voi vaihtaa. Puhelin tallentaa ikonin lisäyshetkellä, joten uusi ikoni tulee näkyviin vasta, kun pikakuvake poistetaan ja lisätään uudelleen.
 - Kuvat upotetaan pieninä PNG:inä, jotta tiedosto ei paisu. Isot lähdekuvat ovat `assets/`-kansiossa.
 
 ## Testit

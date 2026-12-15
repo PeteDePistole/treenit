@@ -1,0 +1,14 @@
+{
+  "name": "Treenit",
+  "short_name": "Treenit",
+  "lang": "fi",
+  "start_url": "treenit.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17191d",
+  "theme_color": "#17191d",
+  "icons": [
+    { "src": "assets/ikoni-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/ikoni.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
